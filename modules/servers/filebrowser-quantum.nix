@@ -151,7 +151,7 @@
       homelab.services.filebrowser-quantum = {
         settings = {
           server = {
-            inherit (cfg) port;
+            database.migrateFrom = "database.db.old";
             sources = [
               {
                 path = mediaDir;
@@ -160,18 +160,24 @@
                   defaultEnabled = true;
                   # defaultUserScope = "/";
                   createUserDir = true;
+                  defaultPermissions = {
+                    view = true;
+                    download = true;
+                    modify = true;
+                    create = true;
+                    delete = true;
+                  };
                 };
               }
             ];
           };
 
+          http = {
+            inherit (cfg) port;
+            trustProxyHeaders = true;
+          };
+
           userDefaults = {
-            permissions = {
-              modify = true;
-              share = true;
-              delete = true;
-              create = true;
-            };
             preview.popup = false;
           };
 
