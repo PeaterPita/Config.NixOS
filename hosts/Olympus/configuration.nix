@@ -181,6 +181,8 @@ in
     filebrowser-quantum.enable = true;
     grafana.enable = true;
 
+    forgejo.enable = true;
+
     portfolio.enable = true;
     it-tools.enable = true;
 

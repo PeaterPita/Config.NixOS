@@ -53,9 +53,10 @@ in
 
   config = lib.mkIf cfg.enable {
     networking.firewall.allowedTCPPorts = [
-      80
-      443
-      8082
+      80 # HTTP
+      443 # HTTPS
+      8082 # Metrics
+      2222 # Git ssh
     ];
 
     systemd.tmpfiles.rules = [ "d /var/log/traefik 0755 traefik traefik - - " ];
@@ -127,6 +128,8 @@ in
             ];
           };
 
+          git-ssh.address = ":2222";
+
           metrics.address = ":8082";
 
         };
@@ -161,99 +164,99 @@ in
         };
       };
 
-      dynamicConfigOptions.http = {
-        routers = lib.mkMerge [
-          (builtins.mapAttrs mkRouter autoRouteServices)
+      dynamicConfigOptions = {
+        http = {
+          routers = lib.mkMerge [
+            (builtins.mapAttrs mkRouter autoRouteServices)
 
-          {
-            api = {
-              rule = "Host(`traefik.${vars.baseDomain}`)";
-              service = "api@internal";
-              entryPoints = [ "websecure" ];
-              tls.certResolver = "letsencrypt";
-              middlewares = [
-                # "internal-only"
-                "authelia"
-              ];
-            };
+            {
+              api = {
+                rule = "Host(`traefik.${vars.baseDomain}`)";
+                service = "api@internal";
+                entryPoints = [ "websecure" ];
+                tls.certResolver = "letsencrypt";
+                middlewares = [
+                  # "internal-only"
+                  "authelia"
+                ];
+              };
 
-            authelia = {
-              rule = "Host(`auth.${vars.baseDomain}`)";
-              entryPoints = [ "websecure" ];
-              service = "authelia";
-              tls.certResolver = "letsencrypt";
-            };
+              authelia = {
+                rule = "Host(`auth.${vars.baseDomain}`)";
+                entryPoints = [ "websecure" ];
+                service = "authelia";
+                tls.certResolver = "letsencrypt";
+              };
 
-            adguard = {
-              rule = "Host(`adguard.${vars.baseDomain}`)";
-              entryPoints = [ "websecure" ];
-              service = "adguard";
-              tls.certResolver = "letsencrypt";
-              middlewares = [ "authelia" ];
-            };
+              adguard = {
+                rule = "Host(`adguard.${vars.baseDomain}`)";
+                entryPoints = [ "websecure" ];
+                service = "adguard";
+                tls.certResolver = "letsencrypt";
+                middlewares = [ "authelia" ];
+              };
 
-            git = {
-              rule = "Host(`git.${vars.baseDomain}`)";
-              service = "noop@internal";
-              entryPoints = [ "websecure" ];
-              tls.certResolver = "letsencrypt";
-              middlewares = [ "git-redirect" ];
-            };
-
-            portfolio = {
-              rule = "Host(`${vars.baseDomain}`) || Host(`www.${vars.baseDomain}`)";
-              service = "root-domain";
-              entryPoints = [ "websecure" ];
-              tls.certResolver = "letsencrypt";
-            };
-          }
-        ];
-
-        services = lib.mkMerge [
-          (builtins.mapAttrs mkService autoRouteServices)
-
-          {
-            adguard.loadBalancer.servers = [
-              { url = "http://${vars.ingressIP}:${toString vars.services.adguard.port}"; }
-            ];
-
-            authelia.loadBalancer.servers = [
-              { url = "http://${vars.coreIP}:${toString vars.services.authelia.port}"; }
-            ];
-
-            root-domain.loadBalancer.servers = [
-              { url = "http://${vars.coreIP}:${toString vars.services.portfolio.port}"; }
-            ];
-          }
-        ];
-
-        middlewares = {
-          internal-only.ipAllowList.sourceRange = [
-            "127.0.0.1/32"
-            "192.168.0.0/24"
+              portfolio = {
+                rule = "Host(`${vars.baseDomain}`) || Host(`www.${vars.baseDomain}`)";
+                service = "root-domain";
+                entryPoints = [ "websecure" ];
+                tls.certResolver = "letsencrypt";
+              };
+            }
           ];
 
-          rate-limit.rateLimit = {
-            average = 40;
-            burst = 100;
-            period = "1s";
-          };
+          services = lib.mkMerge [
+            (builtins.mapAttrs mkService autoRouteServices)
 
-          git-redirect.redirectRegex = {
-            regex = ".*";
-            replacement = "https://github.com/PeaterPita";
-            permanent = true;
-          };
+            {
+              adguard.loadBalancer.servers = [
+                { url = "http://${vars.ingressIP}:${toString vars.services.adguard.port}"; }
+              ];
 
-          authelia.forwardAuth = {
-            address = "http://${vars.coreIP}:${toString config.homelab.services.authelia.port}/api/authz/forward-auth";
-            trustForwardHeader = true;
-            authResponseHeaders = [
-              "Remote-User"
-              "Remote-Groups"
-              "Remote-Name"
-              "Remote-Email"
+              authelia.loadBalancer.servers = [
+                { url = "http://${vars.coreIP}:${toString vars.services.authelia.port}"; }
+              ];
+
+              root-domain.loadBalancer.servers = [
+                { url = "http://${vars.coreIP}:${toString vars.services.portfolio.port}"; }
+              ];
+            }
+          ];
+
+          middlewares = {
+            internal-only.ipAllowList.sourceRange = [
+              "127.0.0.1/32"
+              "192.168.0.0/24"
             ];
+
+            rate-limit.rateLimit = {
+              average = 40;
+              burst = 100;
+              period = "1s";
+            };
+
+            authelia.forwardAuth = {
+              address = "http://${vars.coreIP}:${toString config.homelab.services.authelia.port}/api/authz/forward-auth";
+              trustForwardHeader = true;
+              authResponseHeaders = [
+                "Remote-User"
+                "Remote-Groups"
+                "Remote-Name"
+                "Remote-Email"
+              ];
+            };
+          };
+        };
+        tcp = {
+          routers = {
+            git-ssh = {
+              rule = "HostSNI(`*`)";
+              entryPoints = [ "git-ssh" ];
+              service = "git-ssh";
+            };
+          };
+          services = {
+            git-ssh.loadBalancer.servers = [ { address = "${vars.coreIP}:2222"; } ];
           };
         };
       };
