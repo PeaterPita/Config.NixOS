@@ -1,8 +1,13 @@
 {
+  inputs,
   pkgs,
   ...
 }:
 {
+
+  imports = [
+    inputs.cue.homeManagerModules.cue
+  ];
 
   home.packages = with pkgs; [
     parsec-bin
@@ -10,6 +15,15 @@
     obsidian
     inkscape
   ];
+
+  services.cue = {
+    enable = true;
+    config = {
+      timer = {
+        ms = 20;
+      };
+    };
+  };
 
   modules = {
     mango.enable = true;

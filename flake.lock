@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "cue": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795978823,
+        "narHash": "sha256-1/eK2BqC5mzqKHphCFa772Ve4aGnisvjDFlCVpmpWBI=",
+        "path": "/home/peaterpita/Coding/Cue/",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/peaterpita/Coding/Cue/",
+        "type": "path"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -238,6 +255,7 @@
     },
     "root": {
       "inputs": {
+        "cue": "cue",
         "disko": "disko",
         "home-manager": "home-manager",
         "mango": "mango",

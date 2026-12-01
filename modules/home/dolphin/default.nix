@@ -18,6 +18,8 @@ in
 
       ffmpeg
       kdePackages.dolphin
+      kdePackages.dolphin-plugins
+      kdePackages.kio
 
       kdePackages.ffmpegthumbs
 

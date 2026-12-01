@@ -42,6 +42,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # cue = {
+    #   url = "git+ssh://git@github.com/PeaterPita/Cue.git";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+
+    cue = {
+      url = "path:/home/peaterpita/Coding/Cue/";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ###########################################
     #   Neovim configuration system for nix   #
     # https://github.com/nix-community/nixvim #

@@ -31,6 +31,8 @@
       }
       ../users/${user} # Default user config. Applies to all machines that  user is present on
       (utils.importIfExists ../users/${user}/${hostname}.nix) # Per host user config. Only applies to that user on that host.
+
+      ## TODO: Move flake imports into their respective modules
       inputs.nixvim.homeModules.nixvim
       inputs.mango.hmModules.mango
       inputs.mangobar.homeManagerModules.default
