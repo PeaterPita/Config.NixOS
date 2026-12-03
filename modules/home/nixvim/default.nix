@@ -38,7 +38,6 @@ in
     modules.matugen = {
       templates."nvim" = {
         outputPath = "~/.config/nvim/lua/matugen_test.lua";
-        reloadCmd = "pkill -SIGUSR1 nvim";
         text = ''
           require("base16-colorscheme").setup({
               base00 = "{{colors.background.default.hex}}",

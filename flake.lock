@@ -7,14 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795978823,
-        "narHash": "sha256-1/eK2BqC5mzqKHphCFa772Ve4aGnisvjDFlCVpmpWBI=",
-        "path": "/home/peaterpita/Coding/Cue/",
-        "type": "path"
+        "lastModified": 1796319676,
+        "narHash": "sha256-9tbATUecWoclc9ogFspereztlNr6NyixdFEzIH/wUgs=",
+        "owner": "PeaterPita",
+        "repo": "Cue",
+        "rev": "a65893ffb9cadf9f236be167034a8d036ff4da74",
+        "type": "github"
       },
       "original": {
-        "path": "/home/peaterpita/Coding/Cue/",
-        "type": "path"
+        "owner": "PeaterPita",
+        "repo": "Cue",
+        "type": "github"
       }
     },
     "disko": {
