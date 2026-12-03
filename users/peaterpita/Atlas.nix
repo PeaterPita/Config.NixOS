@@ -14,6 +14,7 @@
     typescript
     obsidian
     inkscape
+    jetbrains.idea
   ];
 
   services.cue = {
