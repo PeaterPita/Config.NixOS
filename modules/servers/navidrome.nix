@@ -64,9 +64,6 @@
       services.navidrome = {
         enable = true;
         openFirewall = true;
-        plugins = with pkgs.navidromePlugins; [
-          listenbrainz-daily-playlist
-        ];
         settings = {
           MusicFolder = "/mnt/media/music";
           Address = "0.0.0.0";

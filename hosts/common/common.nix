@@ -53,9 +53,6 @@
 
       boot = {
         consoleLogLevel = 3;
-        initrd.verbose = false;
-        initrd.systemd.enable = true;
-
         kernelParams = [
           "boot.shell_on_fail"
         ];
@@ -68,7 +65,9 @@
       };
 
       services = {
-        journald.extraConfig = "SystemMaxUse=100M";
+        journald.settings.Journal = {
+          SystemMaxUse = "100M";
+        };
 
         resolved.enable = true;
         openssh = {

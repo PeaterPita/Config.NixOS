@@ -77,11 +77,14 @@ in
         ) cfg.shares;
       };
       avahi = {
-        publish.enable = true;
-        publish.userServices = true;
-        nssmdns4 = true;
         enable = true;
         openFirewall = true;
+        nssmdns4 = true;
+        settings.publish = {
+          "disable-publishing" = false;
+          "disable-user-service-publishing" = false;
+        };
+
       };
       samba-wsdd = {
         enable = true;
