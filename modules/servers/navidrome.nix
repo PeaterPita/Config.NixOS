@@ -10,7 +10,7 @@
 
   homepage = {
     name = "Navidrome";
-    group = "Apps";
+    group = "Media";
     description = "Music Streaming";
   };
 

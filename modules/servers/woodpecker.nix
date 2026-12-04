@@ -10,7 +10,7 @@
 
   homepage = {
     icon = "woodpecker-ci";
-    group = "Apps";
+    group = "Dev";
     description = "CI/CD";
 
   };

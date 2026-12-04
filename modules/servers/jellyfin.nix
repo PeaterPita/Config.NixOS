@@ -8,7 +8,7 @@
   };
 
   homepage = {
-    group = "Apps";
+    group = "Media";
     description = "Movies & TV";
   };
 

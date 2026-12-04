@@ -57,7 +57,6 @@ in
         showSidePanelButton = false;
         disabledTrayIcon = true;
         showStartupLaunchMessage = false;
-        useGrimAdapter = true;
         showAbortNotification = false;
       };
     };

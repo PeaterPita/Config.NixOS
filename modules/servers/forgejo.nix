@@ -10,7 +10,7 @@
 
   homepage = {
     name = "forgejo";
-    group = "Apps";
+    group = "Dev";
     description = "Local Git Server";
   };
 

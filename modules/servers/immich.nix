@@ -9,7 +9,7 @@
   };
 
   homepage = {
-    group = "Apps";
+    group = "Media";
     description = "Photo Storage & Backup";
   };
 

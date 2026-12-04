@@ -96,6 +96,8 @@
 
           layout = [
 
+            ## Home Tab ##
+
             {
               "Apps" = {
                 tab = "Home";
@@ -104,13 +106,21 @@
               };
             }
 
+            { "Media".tab = "Home"; }
+            { "Dev".tab = "Home"; }
+            { "Misc".tab = "Home"; }
+
+            ## Links Tab ##
+
             {
               "Personal" = {
-                tab = "Home";
+                tab = "Links";
                 style = "row";
                 columns = 8;
               };
             }
+
+            ## System Tab ##
 
             {
               "Graphs" = {
@@ -121,17 +131,8 @@
               };
             }
 
-            {
-              "Infrastructure" = {
-                tab = "System";
-              };
-            }
-
-            {
-              "Monitoring" = {
-                tab = "System";
-              };
-            }
+            { "Infrastructure".tab = "System"; }
+            { "Monitoring".tab = "System"; }
 
           ];
         };

@@ -25,7 +25,7 @@
   };
 
   homepage = {
-    group = "Apps";
+    group = "Media";
     description = "File Sharing";
   };
 

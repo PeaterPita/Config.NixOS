@@ -8,7 +8,7 @@
   };
 
   homepage = {
-    group = "Apps";
+    group = "Misc";
     description = "Code Stats";
   };
 

@@ -6,7 +6,7 @@
   routing.protected = true;
 
   homepage = {
-    group = "Apps";
+    group = "Dev";
     description = "Dev Utils";
   };
 
