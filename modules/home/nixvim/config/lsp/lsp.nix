@@ -167,6 +167,8 @@
           };
         };
 
+      stylua.enable = true;
+
       qmlls = {
         enable = true;
         config = {

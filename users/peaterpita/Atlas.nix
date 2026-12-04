@@ -15,10 +15,11 @@
     obsidian
     inkscape
     jetbrains.idea
+    jdk25
   ];
 
   services.cue = {
-    enable = true;
+    enable = false;
     config = {
       timer = {
         ms = 20;
