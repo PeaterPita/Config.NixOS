@@ -70,6 +70,7 @@
           "127.0.0.1:${toString cfg.port}"
           vars.ingressIP
           "${vars.ingressIP}:${toString cfg.port}"
+          "${vars.coreIP}:${toString cfg.port}"
         ];
 
         customCSS = builtins.readFile ./styles.css;

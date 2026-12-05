@@ -56,10 +56,7 @@ in
           }) cfg.rewrites;
         };
 
-        http = {
-          address = "0.0.0.0";
-          inherit (cfg) port;
-        };
+        http.address = "0.0.0.0:${toString cfg.port}";
       };
     };
   };
