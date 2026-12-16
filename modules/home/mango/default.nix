@@ -23,6 +23,7 @@ in
       fuzzel.enable = true;
       mako.enable = true;
       mangobar.enable = true;
+      wlogout.enable = true;
 
       matugen = {
         enable = true;
@@ -183,7 +184,7 @@ in
             "SUPER,W,killclient"
             "SUPER,R,reload_config"
 
-            # "SUPER,L,spawn,noctalia msg session lock"
+            "SUPER,L,spawn,wlogout -b 2"
 
             "SUPER,Space,spawn,fuzzel"
             "SUPER,V,spawn,${cliphist-fuzzel}/bin/cliphist-fuzzel"

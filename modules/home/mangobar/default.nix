@@ -2,6 +2,8 @@
   config,
   osConfig,
   lib,
+  inputs,
+  pkgs,
   ...
 }:
 
@@ -28,10 +30,12 @@ in
           output = osConfig.monitors.primary.name;
           height = 34;
           modules-left = [
+            "custom/power"
             "workspaces"
           ];
           modules-right = [
             "tray"
+            "custom/nix"
             "network"
             "battery"
             "pulseaudio"
@@ -62,6 +66,38 @@ in
           network = {
             format = " {ifname}";
             format-alt = "↓{down} ↑{up}";
+          };
+
+          "custom/power" = {
+            format = "󰐥";
+            on-click = "wlogout -b 2";
+          };
+
+          "custom/nix" = {
+            exec = toString (
+              pkgs.writeShellScript "nix-updates" ''
+
+                VERSION_INFO="${inputs.nixpkgs.lib.version}"
+                REV_HASH="${inputs.nixpkgs.rev}"
+
+                if [[ -z "$REV_HASH" ]]; then 
+                    echo "????????";
+                    exit 0
+                fi
+
+                UPSTREAM=$(nix flake metadata --refresh --json "github:NixOS/nixpkgs/''${VERSION_INFO:0:5}" | ${pkgs.jq}/bin/jq -r '.locked.rev' || true)
+
+                if [[ -z "$UPSTREAM" ]]; then 
+                    echo "''${REV_HASH:0:7} 󰅧"
+                elif [[  "$REV_HASH" != "$UPSTREAM" ]]; then 
+                    echo "''${REV_HASH:0:7} 󰅖"
+                else 
+                    echo "''${REV_HASH:0:7} 󰄭"
+                fi
+              ''
+            );
+            format = "{}";
+            interval = 3600;
           };
         }
       ];
