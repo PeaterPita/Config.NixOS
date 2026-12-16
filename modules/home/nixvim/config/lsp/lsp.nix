@@ -97,6 +97,7 @@
       cssls.enable = true;
       html.enable = true;
       jsonls.enable = true;
+      emmet_language_server.enable = true;
       astro = {
         enable = true;
         config = {
@@ -118,6 +119,7 @@
           "typescript"
           "typescriptreact"
           "astro"
+          "html"
         ];
 
       };

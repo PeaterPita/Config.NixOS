@@ -14,8 +14,7 @@
     typescript
     obsidian
     inkscape
-    jetbrains.idea
-    jdk25
+    intellij-idea
   ];
 
   services.cue = {
@@ -30,6 +29,7 @@
   modules = {
     mango.enable = true;
 
+    misc.ripping.enable = true;
     malware.enable = true;
 
     zsh.enable = true;

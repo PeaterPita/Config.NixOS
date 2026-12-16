@@ -27,6 +27,7 @@
   modules = {
     kdeConnect.enable = true;
     obs.enable = true;
+    virt.enable = true;
     mango.enable = true;
     steam.enable = true;
     nvidia.enable = true;
