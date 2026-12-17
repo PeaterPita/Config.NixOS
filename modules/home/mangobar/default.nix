@@ -23,6 +23,30 @@ in
     # Notification module
     # Calender Widget
 
+    modules.matugen.templates."mangobar" = {
+      outputPath = "~/.config/mangobar/matugen.css";
+      reloadCmd = "systemctl --user restart mangobar";
+      text = ''
+        @define-color background {{colors.surface.default.hex}};
+
+        @define-color surface {{colors.surface_container.default.hex}};
+        @define-color surface_hover {{colors.surface_container_high.default.hex}};
+
+        @define-color foreground {{colors.on_surface.default.hex}};
+        @define-color muted {{colors.on_surface_variant.default.hex}};
+
+        @define-color border {{colors.outline_variant.default.hex}};
+
+        @define-color accent {{colors.primary.default.hex}};
+        @define-color accent_container {{colors.primary_container.default.hex}};
+        @define-color on_accent_container {{colors.on_primary_container.default.hex}};
+
+        @define-color danger {{colors.error.default.hex}};
+        @define-color danger_container {{colors.error_container.default.hex}};
+        @define-color on_danger_container {{colors.on_error_container.default.hex}};
+      '';
+    };
+
     services.mangobar = {
       enable = true;
       settings = [

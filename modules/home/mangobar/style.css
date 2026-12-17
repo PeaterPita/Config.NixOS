@@ -1,6 +1,9 @@
+@import './matugen.css';
+
+
 * {
-    color: #f2f2f2;
-    background-color: #191114;
+    color: @foreground;
+    background-color: @surface;
     border-radius: 0;
 
     font-family: 'monocraft';
@@ -18,15 +21,15 @@
 }
 
 #tags.active {
-    color: #83a598;
+    color: @accent;
 }
 
 #tags.urgent {
-    color: #fb4934;
+    color: @danger;
 }
 
 #tags:empty {
-    color: #665c54;
+    color: @muted;
 }
 
 #custom-power {
