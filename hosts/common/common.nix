@@ -11,6 +11,13 @@
   config = lib.mkMerge [
     (lib.mkIf config.system.isDesktop {
       boot = {
+        plymouth = {
+          enable = true;
+          theme = "bgrt";
+        };
+
+        consoleLogLevel = 3;
+
         kernel.sysctl."kernel.sysrq" = 1;
         kernelPackages = pkgs.linuxPackages;
         kernelParams = [
@@ -20,7 +27,6 @@
           "rd.udev.log_level=3"
         ];
         loader.systemd-boot.memtest86.enable = true;
-
       };
 
       sops.secrets."samba" = {

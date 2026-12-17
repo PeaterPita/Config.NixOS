@@ -34,6 +34,7 @@
     hardware = {
       g502.enable = true;
       qmkBoards.enable = true;
+      openRGB.enable = true;
     };
   };
   virtualisation.docker.enable = true;
