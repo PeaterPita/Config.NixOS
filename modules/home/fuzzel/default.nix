@@ -18,17 +18,17 @@ in
       outputPath = "~/.config/fuzzel/matugen.colors";
       text = ''
         [colors]
-        background={{colors.background.default.hex_stripped}}ff
+        background={{colors.surface.default.hex_stripped}}ff
         text={{colors.on_surface.default.hex_stripped}}ff
-        prompt={{colors.secondary.default.hex_stripped}}ff
-        placeholder={{colors.tertiary.default.hex_stripped}}ff
-        input={{colors.primary.default.hex_stripped}}ff
+        prompt={{colors.primary.default.hex_stripped}}ff
+        placeholder={{colors.on_surface_variant.default.hex_stripped}}ff
+        input={{colors.on_surface.default.hex_stripped}}ff
         match={{colors.tertiary.default.hex_stripped}}ff
-        selection={{colors.background.default.hex_stripped}}ff
-        selection-text={{colors.on_surface.default.hex_stripped}}ff
-        selection-match={{colors.on_primary.default.hex_stripped}}ff
+        selection={{colors.primary_container.default.hex_stripped}}ff
+        selection-text={{colors.on_primary_container.default.hex_stripped}}ff
+        selection-match={{colors.primary.default.hex_stripped}}ff
         counter={{colors.secondary.default.hex_stripped}}ff
-        border={{colors.primary.default.hex_stripped}}ff
+        border={{colors.outline_variant.default.hex_stripped}}ff
       '';
     };
 
@@ -36,7 +36,8 @@ in
       enable = true;
       settings = {
         main = {
-          include = "~/.config/fuzzel/matugen.colors";
+          # include = "~/.config/fuzzel/matugen.colors";
+          include = config.modules.matugen.templates."fuzzel".outputPath;
           terminal = "${pkgs.foot}/bin/foot";
           layer = "overlay";
           icons-enabled = true;

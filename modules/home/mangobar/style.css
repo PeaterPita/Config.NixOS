@@ -17,7 +17,7 @@
 
 
 #tags {
-    color: #ebdbb2;
+    color: @foreground;
 }
 
 #tags.active {
@@ -29,17 +29,13 @@
 }
 
 #tags:empty {
-    color: @muted;
+    color: #665c54;
 }
 
 #custom-power {
     padding: 0px 10px;
     margin: 0 5px;
 }
-
-
-
-
 
 #tray,
 #custom-nix,
@@ -49,11 +45,3 @@
 #clock {
     padding-right: 10px;
 }
-
-
-
-/* TODO: Things to look into 
-*  Alpha colors not working?
-*  Margin creates gaps not filled in 
-*  per module font size?
-* */

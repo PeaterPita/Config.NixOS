@@ -109,7 +109,7 @@ in
                     exit 0
                 fi
 
-                UPSTREAM=$(nix flake metadata --refresh --json "github:NixOS/nixpkgs/''${VERSION_INFO:0:5}" | ${pkgs.jq}/bin/jq -r '.locked.rev' || true)
+                UPSTREAM=$(nix flake metadata --refresh --json "github:NixOS/nixpkgs/nixos-''${VERSION_INFO:0:5}" | ${pkgs.jq}/bin/jq -r '.locked.rev' || true)
 
                 if [[ -z "$UPSTREAM" ]]; then 
                     echo "''${REV_HASH:0:7} 󰅧"
