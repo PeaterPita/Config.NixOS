@@ -136,7 +136,7 @@ in
           modules.matugen.templates."openrgb" = {
             outputPath = "${matugenPath}/openrgb.colors";
             reloadCmd = ''openrgb --device 'Corsair Commander Core XT' --color \"$(cat ${matugenPath}/openrgb.colors)\"'';
-            text = "{{ colors.source_color.default.hex_stripped }}";
+            text = "{{ colors.tertiary.default.hex_stripped }}";
           };
         }
       ))

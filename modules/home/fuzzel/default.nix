@@ -36,7 +36,6 @@ in
       enable = true;
       settings = {
         main = {
-          # include = "~/.config/fuzzel/matugen.colors";
           include = config.modules.matugen.templates."fuzzel".outputPath;
           terminal = "${pkgs.foot}/bin/foot";
           layer = "overlay";
@@ -44,6 +43,5 @@ in
         };
       };
     };
-
   };
 }

@@ -136,10 +136,10 @@ in
         };
 
         animation_duration = {
-          open = 280;
-          close = 220;
-          move = 250;
-          tag = 300;
+          open = 180;
+          close = 120;
+          move = 150;
+          tag = 200;
           focus = 0;
         };
 
@@ -209,6 +209,13 @@ in
             "SUPER+SHIFT,Up,exchange_client,up"
             "SUPER+SHIFT,Down,exchange_client,down"
 
+            # Monitors
+            "SUPER+CTRL, Left, focusmon, Left"
+            "SUPER+CTRL, Right, focusmon, Right"
+
+            "SUPER+SHIFT+CTRL, Left, tagmon, Left"
+            "SUPER+SHIFT+CTRL, Right, tagmon, Right"
+
             "SUPER,Escape,switch_layout"
 
             # Scratch Pads
@@ -219,8 +226,7 @@ in
             "SUPER+SHIFT,I,restore_minimized"
             "SUPER,O,toggle_scratchpad"
 
-            "ALT,Tab,overcircle"
-            "SUPER,Tab,togglejump"
+            "ALT,Tab,toggleworkspaceoverview,occupied"
 
             "SUPER+SHIFT,Z,spawn_shell, mmsg dispatch togglefloating && mmsg dispatch toggleglobal && mmsg dispatch toggleoverlay"
 
@@ -269,7 +275,9 @@ in
 
         # Rules
         tag_rule = [
-          "id:*,monitor_name:HDMI-A-1,layout_name:scroller"
+          "id:*,monitor_name:*,layout_name:scroller"
+          # "id:*,monitor_name:HDMI-A-1,layout_name:scroller"
+          "id:*,monitor_name:${osConfig.monitors.primary.name},layout_name:fair"
         ];
 
         window_rule_once = [
@@ -296,9 +304,6 @@ in
 
           ## Borderlands 2
           "app_id:steam_app_49520,confine_pointer:1"
-
-          ## For some reason is_full screen is not being accepted. Fireshot is still just on the main output
-          "title:flameshot,is_floating:1,is_fullscreen:0,no_border:1,no_shadow:1,no_animation:1"
         ];
 
         layer_rule = [
