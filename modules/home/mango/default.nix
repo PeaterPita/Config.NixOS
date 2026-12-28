@@ -275,8 +275,7 @@ in
 
         # Rules
         tag_rule = [
-          "id:*,monitor_name:*,layout_name:scroller"
-          # "id:*,monitor_name:HDMI-A-1,layout_name:scroller"
+          "id:*,monitor_name:HDMI-A-1,layout_name:scroller"
           "id:*,monitor_name:${osConfig.monitors.primary.name},layout_name:fair"
         ];
 

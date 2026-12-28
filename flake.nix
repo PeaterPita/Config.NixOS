@@ -30,8 +30,6 @@
     };
 
   # Inputs to remove:
-  # zen-browser
-  # mangobar
   # disko
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
@@ -83,7 +81,6 @@
     };
 
     mangobar = {
-
       url = "github:mangowm/mangobar";
       inputs.nixpkgs.follows = "nixpkgs";
     };

@@ -100,6 +100,7 @@ in
   };
 
   homelab.services = {
+    tailscale.enable = true;
     monitoring = {
       glances.enable = true;
       node-exporter.enable = true;

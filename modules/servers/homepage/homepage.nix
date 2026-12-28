@@ -30,21 +30,12 @@
       vars,
       cfg,
       lib,
+      pkgs,
       ...
     }:
     # #########################################################################################################
     # #https://www.reddit.com/r/selfhosted/comments/1ers52q/homepage_is_amazing_finally_a_command_center_for/ #
     # #########################################################################################################
-    let
-      mkGlance = host: metric: {
-        widget = {
-          type = "glances";
-          inherit metric;
-          url = "http://${host}:${toString vars.services.monitoring.glances.port}";
-          version = 4;
-        };
-      };
-    in
     {
       homelab.services.authelia.rules = [
         {
@@ -61,6 +52,7 @@
 
       services.homepage-dashboard = {
         enable = true;
+        package = pkgs.unstable.homepage-dashboard;
 
         allowedHosts = lib.concatStringsSep "," [
           "${cfg.domain}.${vars.baseDomain}"
@@ -141,13 +133,14 @@
         widgets =
           let
             glancesPort = toString vars.services.monitoring.glances.port;
+            version = 5;
 
           in
           [
             {
               "glances" = {
                 url = "http://${vars.coreIP}:${glancesPort}";
-                version = 4;
+                inherit version;
                 cpu = true;
                 mem = true;
                 cputemp = true;
@@ -158,13 +151,12 @@
             {
               "glances" = {
                 url = "http://${vars.coreIP}:${glancesPort}";
-                version = 4;
+                inherit version;
                 cpu = false;
                 mem = false;
                 disk = [
                   "/"
                 ]
-
                 ++ cfg.disks;
               };
             }
@@ -172,27 +164,37 @@
             {
               "glances" = {
                 url = "http://${vars.ingressIP}:${glancesPort}";
-                version = 4;
+                inherit version;
                 cpu = true;
                 mem = true;
               };
             }
           ];
 
-        services = [
-          {
-            "Graphs" = [
-              { "CPU" = mkGlance vars.coreIP "cpu"; }
-              { "TEMP" = mkGlance vars.coreIP "sensor:Package id 0"; }
-              { "RAM" = mkGlance vars.coreIP "memory"; }
-              { "Networking" = mkGlance vars.coreIP "network:enp1s0"; }
-              { "Hermes" = mkGlance vars.ingressIP "info"; }
+        services =
+          let
+            mkGlance = host: metric: {
+              widget = {
+                type = "glances";
+                inherit metric;
+                url = "http://${host}:${toString vars.services.monitoring.glances.port}";
+                version = 5;
+              };
+            };
+          in
 
-            ];
-          }
-
-        ]
-        ++ lib.mapAttrsToList (name: items: { "${name}" = items; }) cfg.groups;
+          [
+            {
+              "Graphs" = [
+                { "CPU" = mkGlance vars.coreIP "cpu"; }
+                { "TEMP" = mkGlance vars.coreIP "sensor:Package id 0"; }
+                { "RAM" = mkGlance vars.coreIP "memory"; }
+                { "Networking" = mkGlance vars.coreIP "network:enp1s0"; }
+                { "Hermes" = mkGlance vars.ingressIP "info"; }
+              ];
+            }
+          ]
+          ++ lib.mapAttrsToList (name: items: { "${name}" = items; }) cfg.groups;
 
         bookmarks = lib.mapAttrsToList (name: items: { "${name}" = items; }) cfg.bookmarks;
 

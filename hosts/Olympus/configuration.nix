@@ -125,15 +125,6 @@ in
   };
 
   services = {
-    tailscale = {
-      enable = true;
-      useRoutingFeatures = "server";
-      authKeyFile = config.sops.secrets."tailscale/auth_key".path;
-      extraUpFlags = [
-        "--advertise-routes=192.168.0.0/24"
-        "--advertise-exit-node"
-      ];
-    };
 
     logind.settings.Login = {
       HandleLidSwitch = "ignore";
@@ -184,7 +175,10 @@ in
     forgejo.enable = true;
 
     portfolio.enable = true;
+    switches.enable = true;
     it-tools.enable = true;
+
+    tailscale.enable = true;
 
     samba = {
       enable = true;

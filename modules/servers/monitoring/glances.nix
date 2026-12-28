@@ -18,6 +18,13 @@ in
       enable = true;
       openFirewall = true;
       inherit (cfg) port;
+      extraArgs = [
+        "--webserver"
+        "--disable-webui"
+        "--bind"
+        "0.0.0.0"
+      ];
     };
+
   };
 }
