@@ -167,6 +167,7 @@ in
     cache.enable = true;
 
     umami.enable = false;
+    wishlist.enable = true;
     home-assistant.enable = true;
 
     filebrowser-quantum.enable = true;

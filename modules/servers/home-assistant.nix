@@ -9,7 +9,7 @@
 
   homepage = {
     icon = "home-assistant";
-    group = "Misc";
+    group = "Utility";
     description = "Home Automation";
 
   };

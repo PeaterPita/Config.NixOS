@@ -99,6 +99,7 @@
               };
             }
 
+            { "Utility".tab = "Home"; }
             { "Media".tab = "Home"; }
             { "Dev".tab = "Home"; }
             { "Misc".tab = "Home"; }

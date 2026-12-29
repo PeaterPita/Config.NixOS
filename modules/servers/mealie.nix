@@ -9,7 +9,7 @@
   };
 
   homepage = {
-    group = "Misc";
+    group = "Utility";
     description = "Recipes & Meals";
   };
 

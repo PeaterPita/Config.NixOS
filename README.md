@@ -46,6 +46,7 @@
 | **Authelia**            | Olympus   | 🟡 In-Progress |
 | **Harmonia**            | Olympus   | 🟢 Functional  |
 | **Jellyfin**            | Olympus   | 🟢 Functional  |
+| **Wishlist**            | Olympus   | 🟢 Functional  |
 | **Navidrome**           | Olympus   | 🟢 Functional  |
 | **Tailscale**           | Olympus   | 🟢 Functional  |
 | **Woodpecker CI**       | Olympus   | 🟢 Functional  |
