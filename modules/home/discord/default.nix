@@ -14,12 +14,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = with pkgs; [
+    home.packages = [
       pkgs.unstable.discord
-      (element-desktop.override {
-        commandLineArgs = [ "--password-store=basic" ];
-      })
     ];
-
   };
 }

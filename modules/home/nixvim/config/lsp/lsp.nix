@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  inputs,
   osConfig,
   ...
 }:
@@ -25,17 +24,18 @@
       #######
       nixd = {
         enable = true;
-        config.settings.nixd = {
-          options =
-            let
-              flake = "${inputs.self}";
-              host = osConfig.networking.hostName;
-            in
-            {
-              nixos.expr = ''(builtins.getFlake "${flake}").nixosConfigurations.${host}.options'';
-              home_manager.expr = ''(builtins.getFlake "${flake}").nixosConfigurations.${host}.options.home-manager.users.type.getSubOptions [ ]'';
+        config.settings.nixd =
+          let
+            host = osConfig.networking.hostName;
+            nixConfig = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.${host}";
+          in
+          {
+            nixpkgs.expr = "${nixConfig}.pkgs";
+            options = {
+              nixos.expr = "${nixConfig}.options";
+              home-manager.expr = "${nixConfig}.options.home_manager.users.type.getSubOptions [ ]";
             };
-        };
+          };
       };
 
       ########
