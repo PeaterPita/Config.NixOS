@@ -18,7 +18,7 @@
 
 ## Machines
 | Hostname      | Role                      | Status         |  Notes                                                 | CI                      | 
-| :---          | :---                      | :---           |  :---                                                  | :---:                  |
+| :------------ | :------------------------ | :------------- |  :---                                                  | :---------------------: |
 | **Atlas**     | Main workhorse & Gaming   | 🟢 Functional  |  Running an NVIDIA GPU                                 | ![build][atlas-badge]   | 
 | **Icarus**    | Laptop                    | 🟢 Functional  |  Semi-light weight                                     | ![build][icarus-badge]  |
 | &nbsp;        |                           |                |                                                        |                         |

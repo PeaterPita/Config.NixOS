@@ -41,22 +41,28 @@
 
     # # Folds
     foldlevel = 99;
+    foldcolumn = "1";
+    foldminlines = 3;
     foldlevelstart = 99;
-    foldmethod = "expr";
-    foldexpr = "nvim_treesitter#foldexpr()";
 
     undofile = true;
 
     # # Spell check
     spell = true;
 
-    # Remove fillchars at the end of buffers
-    fillchars.eob = " ";
+    # Custom chars
+    fillchars = {
+      eob = " ";
+      foldopen = "";
+      foldclose = "";
+      foldinner = " ";
+    };
 
     cursorline = true;
     ignorecase = true;
     smartcase = true;
 
     winborder = "rounded";
+    mouse = "a";
   };
 }
